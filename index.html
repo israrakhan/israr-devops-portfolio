@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Israr Ahemad Khan — DevOps Engineer focused on AWS, Azure, Kubernetes, secure CI/CD, and cloud infrastructure automation.">
+  <title>Israr Ahemad Khan — DevOps Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --panel: #101521;
+      --panel-soft: #0d121c;
+      --line: rgba(194, 211, 237, .12);
+      --muted: #96a2b7;
+      --text: #edf3ff;
+      --cyan: #73e4ee;
+      --lime: #c2f36b;
+      --purple: #a78bfa;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 84% 10%, rgba(68, 103, 171, .15), transparent 34rem),
+        radial-gradient(ellipse at 7% 36%, rgba(33, 166, 177, .08), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .2;
+      background-image: linear-gradient(rgba(180, 199, 230, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(180, 199, 230, .04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--cyan); font: 600 11px/1.2 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+    .topbar { position: relative; z-index: 4; padding-top: 22px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      min-height: 66px; padding: 0 18px 0 20px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(13, 18, 28, .76); backdrop-filter: blur(18px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: #071014; background: var(--lime); font: 800 12px var(--mono); box-shadow: 0 0 26px rgba(194, 243, 107, .2); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); color: #b5bfd0; font-size: 12px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .nav-cta { padding: 10px 14px; border: 1px solid rgba(194, 243, 107, .32); border-radius: 10px; color: var(--lime); font: 600 11px var(--mono); transition: background .2s ease, transform .2s ease; white-space: nowrap; }
+    .nav-cta:hover { background: rgba(194, 243, 107, .08); transform: translateY(-1px); }
+    .hero { min-height: 720px; display: grid; grid-template-columns: 1fr 1.03fr; align-items: center; gap: 26px; padding-top: 56px; padding-bottom: 100px; }
+    .hero-copy { position: relative; z-index: 2; padding-bottom: 14px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 30px; padding: 8px 11px; border: 1px solid rgba(194, 243, 107, .2); border-radius: 999px; background: rgba(194, 243, 107, .045); color: #d5e9ad; font: 500 10px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(194, 243, 107, .6); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(194, 243, 107, 0); } 100% { box-shadow: 0 0 0 0 rgba(194, 243, 107, 0); } }
+    h1 { max-width: 620px; margin: 0; font-size: clamp(47px, 6.2vw, 78px); line-height: .99; letter-spacing: -.075em; font-weight: 670; }
+    h1 .outline { color: transparent; -webkit-text-stroke: 1px rgba(237, 243, 255, .64); }
+    h1 .accent { color: var(--cyan); }
+    .hero-lede { max-width: 480px; margin: 26px 0 0; color: #a9b4c7; font-size: 15px; line-height: 1.85; }
+    .hero-lede strong { color: #e5edf8; font-weight: 550; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 17px; border: 1px solid transparent; border-radius: 11px; font-size: 12px; font-weight: 650; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: #10150b; box-shadow: 0 9px 28px rgba(194, 243, 107, .1); }
+    .button-primary:hover { background: #d1fa81; }
+    .button-quiet { border-color: var(--line); background: rgba(255,255,255,.025); color: var(--text); }
+    .button-quiet:hover { border-color: rgba(115, 228, 238, .4); }
+    .arrow { font-size: 16px; line-height: 1; }
+    .hero-meta { display: flex; gap: 25px; margin-top: 40px; color: #7e8ba0; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); }
+
+    /* The scene is built from CSS planes, so it stays crisp without an image or 3D library. */
+    .scene-wrap { position: relative; min-height: 520px; perspective: 1000px; isolation: isolate; }
+    .scene-glow { position: absolute; width: 78%; aspect-ratio: 1; left: 13%; top: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(74, 192, 215, .16), rgba(92, 91, 185, .07) 42%, transparent 70%); filter: blur(12px); }
+    .scene-grid { position: absolute; inset: 10% -6% 1% 1%; overflow: hidden; transform: rotateX(62deg) rotateZ(-25deg) scale(1.15); transform-origin: center; background-image: linear-gradient(rgba(115, 228, 238, .13) 1px, transparent 1px), linear-gradient(90deg, rgba(115, 228, 238, .13) 1px, transparent 1px); background-size: 34px 34px; mask-image: radial-gradient(ellipse at center, black 0%, transparent 68%); opacity: .36; }
+    .scene { position: absolute; inset: 20px 0 0; transform-style: preserve-3d; transition: transform .25s ease-out; }
+    .orbit { position: absolute; left: 50%; top: 49%; width: 360px; height: 360px; border: 1px solid rgba(115, 228, 238, .16); border-radius: 50%; transform: translate(-50%,-50%) rotateX(68deg) rotateZ(-24deg); box-shadow: 0 0 40px rgba(69, 200, 209, .04), inset 0 0 35px rgba(69, 200, 209, .04); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 25px; border: 1px solid rgba(167, 139, 250, .13); border-radius: inherit; }
+    .orbit::after { inset: 60px; border-color: rgba(115, 228, 238, .12); }
+    .console {
+      position: absolute; left: 50%; top: 48%; width: min(410px, 90%); min-height: 294px;
+      padding: 16px; border: 1px solid rgba(175, 208, 237, .22); border-radius: 17px;
+      background: linear-gradient(145deg, rgba(25, 35, 51, .94), rgba(10, 15, 25, .96) 65%);
+      box-shadow: 0 35px 90px rgba(0, 0, 0, .52), 0 0 50px rgba(81, 191, 206, .08), inset 0 1px 0 rgba(255,255,255,.08);
+      transform: translate(-50%,-50%) rotateX(9deg) rotateY(-13deg) rotateZ(2deg) translateZ(32px);
+      transform-style: preserve-3d;
+    }
+    .console-top { display: flex; align-items: center; justify-content: space-between; padding: 0 1px 13px; border-bottom: 1px solid var(--line); color: #aebbd0; font: 10px var(--mono); }
+    .window-dots { display: flex; gap: 5px; }
+    .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #f08a7d; }
+    .window-dots i:nth-child(2) { background: #edcb79; }
+    .window-dots i:nth-child(3) { background: #8ad681; }
+    .console-status { display: inline-flex; align-items: center; gap: 6px; color: var(--lime); }
+    .console-status::before { content: ""; width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+    .console-label { display: flex; justify-content: space-between; margin: 15px 1px 8px; color: #8491a6; font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .stage { position: relative; min-height: 82px; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 9px; border: 1px solid rgba(158, 181, 207, .12); border-radius: 9px; background: rgba(4, 8, 15, .5); }
+    .stage:not(:last-child)::after { content: "›"; position: absolute; right: -9px; top: 29px; z-index: 1; color: var(--cyan); font: 18px var(--mono); text-shadow: 0 0 9px currentColor; }
+    .stage-icon { display: grid; width: 21px; height: 21px; place-items: center; border: 1px solid rgba(115, 228, 238, .25); border-radius: 6px; color: var(--cyan); font: 11px var(--mono); }
+    .stage:nth-child(2) .stage-icon { color: var(--purple); border-color: rgba(167, 139, 250, .32); }
+    .stage:nth-child(3) .stage-icon { color: #ffbb75; border-color: rgba(255, 187, 117, .3); }
+    .stage:nth-child(4) .stage-icon { color: var(--lime); border-color: rgba(194, 243, 107, .3); }
+    .stage b { color: #dce6f4; font: 600 9px var(--mono); }
+    .stage small { color: #748198; font: 8px var(--mono); }
+    .terminal { margin-top: 12px; padding: 10px 11px; border: 1px solid rgba(158, 181, 207, .1); border-radius: 9px; background: rgba(4, 8, 15, .63); color: #91a0b4; font: 9px/1.8 var(--mono); }
+    .terminal .ok { color: var(--lime); }
+    .terminal .cmd { color: var(--cyan); }
+    .terminal .cursor { display: inline-block; width: 5px; height: 10px; margin-left: 2px; vertical-align: -2px; background: var(--lime); animation: blink 1s steps(2,end) infinite; }
+    @keyframes blink { to { opacity: 0; } }
+    .float-chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid rgba(175, 208, 237, .17); border-radius: 11px; background: rgba(15, 22, 34, .84); box-shadow: 0 12px 35px rgba(0,0,0,.23); backdrop-filter: blur(12px); color: #c7d2e1; font: 9px var(--mono); white-space: nowrap; animation: drift 5s ease-in-out infinite; }
+    .float-chip svg { width: 15px; height: 15px; color: var(--cyan); }
+    .chip-kube { top: 10%; right: 7%; transform: translateZ(65px); }
+    .chip-cloud { left: 1%; top: 32%; animation-delay: -1.7s; }
+    .chip-db { right: 0; bottom: 19%; animation-delay: -3s; }
+    .chip-jenkins { left: 9%; bottom: 9%; animation-delay: -2.4s; }
+    @keyframes drift { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    .node { position: absolute; width: 11px; height: 11px; border: 1px solid rgba(115, 228, 238, .7); border-radius: 3px; background: #132b36; box-shadow: 0 0 18px rgba(115, 228, 238, .6); transform: rotate(45deg) translateZ(55px); animation: node 3s ease-in-out infinite; }
+    .node-a { top: 24%; left: 22%; }
+    .node-b { top: 70%; right: 20%; animation-delay: -1.4s; }
+    @keyframes node { 50% { box-shadow: 0 0 28px rgba(115, 228, 238, .95); } }
+
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; background: rgba(255,255,255,.013); }
+    .ticker-track { width: max-content; display: flex; align-items: center; gap: 32px; padding: 17px 0; color: #7e8ba0; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .ticker-track span::after { content: "✳"; margin-left: 32px; color: var(--cyan); font-size: 12px; }
+    .section { padding: 115px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 38px; }
+    .section h2 { margin: 13px 0 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.04; letter-spacing: -.06em; font-weight: 630; }
+    .section-intro { max-width: 390px; margin: 0 0 3px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .project-card { position: relative; display: grid; grid-template-columns: .95fr 1.05fr; min-height: 355px; overflow: hidden; border: 1px solid var(--line); border-radius: 21px; background: linear-gradient(120deg, rgba(16, 22, 34, .94), rgba(11, 16, 25, .94)); }
+    .project-copy { position: relative; z-index: 1; padding: clamp(27px, 5vw, 54px); }
+    .project-index { color: var(--lime); font: 10px var(--mono); letter-spacing: .12em; }
+    .project-copy h3 { margin: 25px 0 13px; font-size: clamp(27px, 3.2vw, 39px); line-height: 1.06; letter-spacing: -.055em; }
+    .project-copy p { max-width: 465px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag { padding: 6px 9px; border: 1px solid rgba(158, 181, 207, .12); border-radius: 7px; color: #9eabc0; background: rgba(255,255,255,.025); font: 9px var(--mono); }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 27px; color: var(--cyan); font: 10px var(--mono); }
+    .project-link:hover { color: #fff; }
+    .project-visual { position: relative; min-height: 315px; display: grid; place-items: center; overflow: hidden; border-left: 1px solid var(--line); background: radial-gradient(ellipse at 52% 47%, rgba(66, 120, 156, .2), transparent 55%), linear-gradient(145deg, rgba(18, 29, 43, .6), rgba(10, 15, 24, .5)); }
+    .project-visual::before { content: ""; position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(rgba(115,228,238,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(115,228,238,.14) 1px, transparent 1px); background-size: 30px 30px; transform: perspective(350px) rotateX(52deg) scale(1.4); transform-origin: bottom center; }
+    .arch { position: relative; z-index: 1; width: min(430px, 90%); display: flex; align-items: center; justify-content: center; gap: 13px; }
+    .arch-box { min-width: 78px; padding: 16px 11px; text-align: center; border: 1px solid rgba(115,228,238,.29); border-radius: 11px; background: rgba(11, 18, 28, .82); box-shadow: 0 10px 35px rgba(0,0,0,.25); transform: rotateY(-8deg) rotateX(4deg); }
+    .arch-box .symbol { display: block; margin-bottom: 7px; color: var(--cyan); font-size: 19px; }
+    .arch-box b { display: block; color: #dce6f4; font: 600 9px var(--mono); }
+    .arch-box small { display: block; margin-top: 4px; color: #748198; font: 8px var(--mono); }
+    .arch-arrow { color: var(--lime); font: 18px var(--mono); text-shadow: 0 0 12px rgba(194,243,107,.55); }
+    .visual-caption { position: absolute; bottom: 20px; left: 22px; color: #75839a; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .cap-card { min-height: 196px; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16, 21, 33, .68); transition: border-color .25s ease, transform .25s ease, background .25s ease; }
+    .cap-card:hover { border-color: rgba(115,228,238,.3); transform: translateY(-4px); background: rgba(20, 28, 42, .8); }
+    .cap-icon { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(115,228,238,.22); border-radius: 10px; color: var(--cyan); background: rgba(115,228,238,.06); font: 14px var(--mono); }
+    .cap-card h3 { margin: 24px 0 8px; font-size: 14px; letter-spacing: -.02em; }
+    .cap-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .about-grid { display: grid; grid-template-columns: .83fr 1.17fr; gap: 50px; align-items: start; }
+    .about-sticky { position: sticky; top: 38px; }
+    .about-sticky h2 { margin: 14px 0 0; font-size: clamp(34px, 4vw, 50px); line-height: 1.04; letter-spacing: -.06em; }
+    .about-content { padding-top: 5px; }
+    .about-content p { margin: 0 0 18px; color: #a4b0c2; font-size: 14px; line-height: 1.9; }
+    .about-content p strong { color: var(--text); font-weight: 550; }
+    .role-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 25px 0 3px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: rgba(16,21,33,.55); color: #aab7c8; font: 9px var(--mono); }
+    .role-line strong { color: var(--lime); font-weight: 600; }
+    .role-line .separator { color: #526176; }
+    .toolbox { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 30px; }
+    .tool-group { padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: rgba(16,21,33,.55); }
+    .tool-group.wide { grid-column: 1 / -1; }
+    .tool-group.wide .tool { font-size: 8px; }
+    .tool-group h3 { margin: 0 0 13px; color: #8795aa; font: 9px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+    .tool-group div { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tool { padding: 6px 8px; border: 1px solid rgba(158,181,207,.1); border-radius: 6px; color: #c5d0df; font: 9px var(--mono); }
+    .contact { padding: 0 0 100px; }
+    .contact-panel { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 30px; overflow: hidden; padding: clamp(29px, 6vw, 64px); border: 1px solid rgba(115,228,238,.2); border-radius: 22px; background: radial-gradient(ellipse at 86% 50%, rgba(68, 176, 194, .13), transparent 44%), linear-gradient(115deg, #111824, #0d121d); }
+    .contact-panel::after { content: ""; position: absolute; width: 280px; height: 280px; right: 8%; top: -120px; border: 1px solid rgba(115,228,238,.12); border-radius: 50%; box-shadow: 0 0 0 25px rgba(115,228,238,.025), 0 0 0 56px rgba(115,228,238,.02); pointer-events: none; }
+    .contact h2 { position: relative; z-index: 1; max-width: 580px; margin: 15px 0 12px; font-size: clamp(34px, 4.5vw, 55px); line-height: 1; letter-spacing: -.06em; }
+    .contact p { position: relative; z-index: 1; max-width: 440px; margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-email { position: relative; z-index: 1; display: inline-block; margin-top: 12px; color: var(--cyan); font: 10px var(--mono); }
+    .contact-email:hover { color: #fff; }
+    .contact .button { position: relative; z-index: 1; flex-shrink: 0; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: #748197; font: 9px var(--mono); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--cyan); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 80px; gap: 15px; }
+      .hero-copy { max-width: 690px; }
+      .scene-wrap { width: min(690px, 100%); margin: 0 auto; min-height: 480px; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-visual { min-height: 290px; border-left: 0; border-top: 1px solid var(--line); }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-sticky { position: static; }
+      .cap-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 32px, 520px); }
+      .topbar { padding-top: 12px; }
+      .nav { min-height: 58px; padding: 0 12px; }
+      .brand { font-size: 11px; gap: 8px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 9px 10px; font-size: 9px; }
+      .hero { min-height: 0; padding-top: 70px; padding-bottom: 67px; }
+      h1 { font-size: clamp(47px, 14vw, 68px); }
+      .hero-lede { font-size: 13px; }
+      .hero-meta { gap: 14px; flex-wrap: wrap; font-size: 8px; }
+      .scene-wrap { min-height: 360px; margin-top: 8px; }
+      .console { width: min(370px, 91%); min-height: 270px; padding: 12px; }
+      .stage { min-height: 72px; padding: 8px 6px; }
+      .stage b { font-size: 8px; }
+      .stage small { font-size: 7px; }
+      .terminal { font-size: 8px; }
+      .orbit { width: 285px; height: 285px; }
+      .float-chip { padding: 8px 9px; font-size: 8px; }
+      .chip-kube { right: 0; top: 5%; }
+      .chip-cloud { left: -2%; top: 27%; }
+      .chip-db { right: -2%; bottom: 16%; }
+      .chip-jenkins { left: 0; bottom: 5%; }
+      .section { padding: 78px 0; }
+      .section-head { display: block; margin-bottom: 25px; }
+      .section-intro { margin-top: 15px; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .cap-card { min-height: 0; }
+      .cap-card h3 { margin-top: 17px; }
+      .toolbox { grid-template-columns: 1fr; }
+      .project-copy { padding: 27px 22px; }
+      .project-visual { min-height: 260px; }
+      .arch { gap: 6px; }
+      .arch-box { min-width: 63px; padding: 13px 6px; }
+      .arch-box b { font-size: 8px; }
+      .arch-box small { font-size: 7px; }
+      .contact { padding-bottom: 65px; }
+      .contact-panel { display: block; padding: 29px 23px; }
+      .contact .button { margin-top: 22px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Israr Ahemad Khan, home"><span class="brand-mark">IAK</span><span>ISRAR AHEMAD KHAN <span style="color:#728198;font-weight:500">/ DEVOPS</span></span></a>
+      <div class="nav-links">
+        <a href="#work">Selected work</a><a href="#capabilities">Capabilities</a><a href="#about">About</a>
+      </div>
+      <a class="nav-cta" href="#contact">LET'S CONNECT <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="availability"><span class="pulse"></span> DevOps Engineer · Koderz Technology</div>
+        <div class="eyebrow">Cloud-native infrastructure. Secure releases.</div>
+        <h1 id="hero-title">I automate the path<br>from <span class="outline">code</span><br>to <span class="accent">cloud.</span></h1>
+        <p class="hero-lede">I’m <strong>Israr Ahemad Khan</strong>, a DevOps Engineer focused on AWS and Azure cloud, Kubernetes, infrastructure as code, and secure CI/CD. I build automated delivery workflows designed for reliability, security, and scale.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="#contact">Get in touch <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>AWS &amp; Azure</span><span>DevSecOps</span><span>Platform automation</span></div>
+      </div>
+
+      <div class="scene-wrap" aria-label="Animated 3D illustration of an application deployment pipeline">
+        <div class="scene-glow"></div><div class="scene-grid"></div>
+        <div class="scene" id="scene">
+          <div class="orbit"></div>
+          <div class="node node-a"></div><div class="node node-b"></div>
+          <div class="float-chip chip-kube"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4l8-4.6Z" stroke="currentColor" stroke-width="1.4"/><path d="m12 7 4.4 2.5v5L12 17l-4.4-2.5v-5L12 7Z" stroke="currentColor" stroke-width="1.2"/></svg> KUBERNETES</div>
+          <div class="float-chip chip-cloud"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 18.5h11a4 4 0 0 0 .5-7.97A6.2 6.2 0 0 0 6.1 9.2a4.7 4.7 0 0 0 .4 9.3Z" stroke="currentColor" stroke-width="1.5"/></svg> AWS · AZURE</div>
+          <div class="float-chip chip-db"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 5.5v13c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3v-13M4.5 12c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3" stroke="currentColor" stroke-width="1.4"/></svg> DATA PERSISTENCE</div>
+          <div class="float-chip chip-jenkins"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5h14M7 15.5V9m5 6.5V5m5 10.5v-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="7" r="1.5" stroke="currentColor"/><circle cx="17" cy="9.5" r="1.5" stroke="currentColor"/></svg> CI / CD</div>
+          <div class="console">
+            <div class="console-top"><span class="window-dots"><i></i><i></i><i></i></span><span>delivery-pipeline.yml</span><span class="console-status">PIPELINE READY</span></div>
+            <div class="console-label"><span>release workflow</span><span>run #042</span></div>
+            <div class="pipeline">
+              <div class="stage"><span class="stage-icon">⌘</span><b>Commit</b><small>source</small></div>
+              <div class="stage"><span class="stage-icon">▣</span><b>Build</b><small>image</small></div>
+              <div class="stage"><span class="stage-icon">◈</span><b>Push</b><small>registry</small></div>
+              <div class="stage"><span class="stage-icon">↗</span><b>Deploy</b><small>live</small></div>
+            </div>
+            <div class="terminal"><span class="cmd">$</span> docker compose up -d<br><span class="ok">✓</span> services healthy &nbsp; <span class="ok">✓</span> release ready<span class="cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Focus areas"><div class="ticker-track" aria-hidden="true"><span>AWS &amp; Azure</span><span>Kubernetes</span><span>Terraform</span><span>DevSecOps</span><span>CI / CD</span><span>Observability</span><span>AWS &amp; Azure</span><span>Kubernetes</span><span>Terraform</span><span>DevSecOps</span><span>CI / CD</span><span>Observability</span></div></div>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Selected work</div><h2 id="work-title">Cloud, delivery<br>&amp; security.</h2></div>
+        <p class="section-intro">A selection of hands-on work across containerized application delivery and secure DevOps pipelines.</p>
+      </div>
+      <article class="project-card reveal">
+        <div class="project-copy">
+          <div class="project-index">01 / APPLICATION DELIVERY</div>
+          <h3>Notes App<br>deployment pipeline</h3>
+          <p>A React and Django REST application packaged with Docker Compose. The stack includes MySQL for persistence, Nginx as a reverse proxy, and Jenkins stages for image build, push, and deployment.</p>
+          <div class="tags"><span class="tag">Docker Compose</span><span class="tag">Jenkins</span><span class="tag">Nginx</span><span class="tag">MySQL</span><span class="tag">Django REST</span></div>
+          <a class="project-link" href="https://github.com/israrakhan" target="_blank" rel="noreferrer">VIEW GITHUB PROFILE <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-visual" aria-label="Application delivery architecture diagram">
+          <div class="arch" aria-hidden="true">
+            <div class="arch-box"><span class="symbol">⌘</span><b>React</b><small>frontend</small></div><span class="arch-arrow">→</span>
+            <div class="arch-box"><span class="symbol">▤</span><b>Django</b><small>REST API</small></div><span class="arch-arrow">→</span>
+            <div class="arch-box"><span class="symbol">▥</span><b>MySQL</b><small>database</small></div>
+          </div>
+          <div class="visual-caption">docker compose · nginx · jenkins</div>
+        </div>
+      </article>
+      <article class="project-card reveal">
+        <div class="project-copy">
+          <div class="project-index">02 / SECURE CLOUD DELIVERY</div>
+          <h3>End-to-end<br>DevSecOps pipeline</h3>
+          <p>Integrated security checks into the delivery workflow with GitHub Actions and Jenkins, including source analysis with SonarQube, container scanning with Trivy, and secret detection with Gitleaks. Container workloads target Amazon EKS.</p>
+          <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">SonarQube</span><span class="tag">Trivy</span><span class="tag">Gitleaks</span><span class="tag">Amazon EKS</span></div>
+          <a class="project-link" href="https://github.com/israrakhan" target="_blank" rel="noreferrer">EXPLORE MY GITHUB <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-visual" aria-label="Secure CI/CD pipeline architecture diagram">
+          <div class="arch" aria-hidden="true">
+            <div class="arch-box"><span class="symbol">⌘</span><b>Commit</b><small>GitHub</small></div><span class="arch-arrow">→</span>
+            <div class="arch-box"><span class="symbol">◉</span><b>Scan</b><small>DevSecOps</small></div><span class="arch-arrow">→</span>
+            <div class="arch-box"><span class="symbol">◈</span><b>Deploy</b><small>Amazon EKS</small></div>
+          </div>
+          <div class="visual-caption">analyze · scan · release · observe</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section wrap" id="capabilities" aria-labelledby="cap-title" style="padding-top:22px">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Cloud &amp; platform engineering</div><h2 id="cap-title">Build it secure.<br>Run it reliably.</h2></div>
+        <p class="section-intro">I work across infrastructure, automation, delivery security, and observability to help teams ship and operate cloud-native services.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card reveal"><div class="cap-icon">01</div><h3>Cloud platforms</h3><p>AWS services across compute, networking, storage, identity, managed Kubernetes, and monitoring, with working knowledge of Azure.</p></article>
+        <article class="cap-card reveal"><div class="cap-icon">02</div><h3>Infrastructure as code</h3><p>Provision and configure repeatable environments with Terraform, Ansible, Bash, and Python automation.</p></article>
+        <article class="cap-card reveal"><div class="cap-icon">03</div><h3>Secure CI/CD</h3><p>Build delivery pipelines with Jenkins and GitHub Actions, with SonarQube, Trivy, and Gitleaks checks in the workflow.</p></article>
+        <article class="cap-card reveal"><div class="cap-icon">04</div><h3>Observability</h3><p>Use Prometheus, Grafana, and CloudWatch to improve visibility into cloud services and operational health.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-sticky reveal"><div class="eyebrow">About Israr</div><h2 id="about-title">Secure by design.<br>Reliable by default.</h2></div>
+        <div class="about-content reveal">
+          <p>I’m <strong>Israr Ahemad Khan</strong>, a DevOps Engineer at Koderz Technology in Nagpur, India. I build and automate cloud infrastructure and delivery workflows across AWS and Azure, bringing infrastructure as code, containers, Kubernetes, and security checks into the software lifecycle.</p>
+          <p>I’ve worked on end-to-end DevSecOps pipelines using <strong>GitHub Actions, Jenkins, SonarQube, Trivy, Gitleaks, Docker, and Amazon EKS.</strong> I’m motivated by solving infrastructure challenges and improving the security, scalability, and reliability of cloud-native systems.</p>
+          <div class="role-line"><strong>CURRENT ROLE</strong><span>DevOps Engineer · Koderz Technology</span><span class="separator">/</span><span>October 2026 - Present</span><span class="separator">/</span><span>Nagpur, India</span></div>
+          <div class="toolbox">
+            <div class="tool-group"><h3>Cloud platforms</h3><div><span class="tool">AWS</span><span class="tool">Amazon EC2</span><span class="tool">EKS</span><span class="tool">ECS</span><span class="tool">S3</span><span class="tool">RDS</span><span class="tool">IAM</span><span class="tool">VPC</span><span class="tool">Azure</span></div></div>
+            <div class="tool-group"><h3>Infrastructure &amp; automation</h3><div><span class="tool">Terraform</span><span class="tool">Ansible</span><span class="tool">Bash</span><span class="tool">Python</span><span class="tool">Linux</span><span class="tool">YAML</span></div></div>
+            <div class="tool-group"><h3>CI/CD &amp; containers</h3><div><span class="tool">Jenkins</span><span class="tool">GitHub Actions</span><span class="tool">Docker</span><span class="tool">Kubernetes</span><span class="tool">Maven</span><span class="tool">Git</span></div></div>
+            <div class="tool-group"><h3>DevSecOps &amp; monitoring</h3><div><span class="tool">SonarQube</span><span class="tool">Trivy</span><span class="tool">Gitleaks</span><span class="tool">SAST</span><span class="tool">Prometheus</span><span class="tool">Grafana</span><span class="tool">CloudWatch</span></div></div>
+            <div class="tool-group"><h3>Certifications</h3><div><span class="tool">AWS Certified Cloud Practitioner</span><span class="tool">Azure Fundamentals · AZ-900</span><span class="tool">AWS DevOps Course Certification</span></div></div>
+            <div class="tool-group"><h3>Education</h3><div><span class="tool">B.E. Computer Science &amp; Engineering</span><span class="tool">Babasaheb Naik Engineering College</span></div></div>
+            <div class="tool-group wide"><h3>Roles I’m interested in</h3><div><span class="tool">DevOps Engineer</span><span class="tool">Associate DevOps Engineer</span><span class="tool">Cloud Engineer</span><span class="tool">AWS Cloud Engineer</span><span class="tool">Platform Engineer</span><span class="tool">Site Reliability Engineer (SRE)</span><span class="tool">Infrastructure Engineer</span><span class="tool">DevSecOps Engineer</span><span class="tool">Kubernetes Engineer</span><span class="tool">Cloud Operations Engineer</span><span class="tool">CI/CD Engineer</span><span class="tool">Linux System Engineer</span><span class="tool">Release Engineer</span><span class="tool">Automation Engineer</span><span class="tool">Build &amp; Release Engineer</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel reveal">
+        <div><div class="eyebrow">Have a role or project in mind?</div><h2 id="contact-title">Let's make delivery<br>feel effortless.</h2><p>Open to DevOps, cloud, platform, SRE, DevSecOps, and infrastructure engineering opportunities. Based in Nagpur, Maharashtra, India.</p><a class="contact-email" href="mailto:er.israrkhan@gmail.com">er.israrkhan@gmail.com ↗</a></div>
+        <a class="button button-primary" href="mailto:er.israrkhan@gmail.com">Email Israr <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> ISRAR AHEMAD KHAN · BUILT WITH CARE</span>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/israr-ahemad-khan-68b2b0167/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/israrakhan" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="#top">BACK TO TOP ↑</a></div>
+  </footer>
+  <script>
+    const scene = document.querySelector('#scene');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (scene && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      const parent = scene.parentElement;
+      parent.addEventListener('pointermove', (event) => {
+        const rect = parent.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        scene.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 5}deg)`;
+      });
+      parent.addEventListener('pointerleave', () => { scene.style.transform = ''; });
+    }
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
