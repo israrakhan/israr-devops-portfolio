@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b12">
-  <meta name="description" content="Israr Ahemad Khan — DevOps Engineer focused on AWS, Azure, Kubernetes, secure CI/CD, and cloud infrastructure automation.">
+  <meta name="description" content="Israr Ahemad Khan — Cloud and DevOps Engineer focused on AWS, Microsoft Azure, Kubernetes, DevSecOps, and automated application delivery.">
   <title>Israr Ahemad Khan — DevOps Engineer</title>
   <style>
     :root {
@@ -138,30 +138,46 @@
     @keyframes node { 50% { box-shadow: 0 0 28px rgba(115, 228, 238, .95); } }
 
     .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; background: rgba(255,255,255,.013); }
-    .ticker-track { width: max-content; display: flex; align-items: center; gap: 32px; padding: 17px 0; color: #7e8ba0; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .ticker-track { width: max-content; display: flex; align-items: center; gap: 32px; padding: 17px 0; color: #7e8ba0; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; animation: ticker-scroll 34s linear infinite; }
     .ticker-track span::after { content: "✳"; margin-left: 32px; color: var(--cyan); font-size: 12px; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    @keyframes ticker-scroll { to { transform: translateX(-50%); } }
     .section { padding: 115px 0; }
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 38px; }
+    .section-action { max-width: 390px; }
+    .section-action .project-link { margin-top: 11px; }
     .section h2 { margin: 13px 0 0; font-size: clamp(34px, 4vw, 52px); line-height: 1.04; letter-spacing: -.06em; font-weight: 630; }
     .section-intro { max-width: 390px; margin: 0 0 3px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-    .project-card { position: relative; display: grid; grid-template-columns: .95fr 1.05fr; min-height: 355px; overflow: hidden; border: 1px solid var(--line); border-radius: 21px; background: linear-gradient(120deg, rgba(16, 22, 34, .94), rgba(11, 16, 25, .94)); }
-    .project-copy { position: relative; z-index: 1; padding: clamp(27px, 5vw, 54px); }
-    .project-index { color: var(--lime); font: 10px var(--mono); letter-spacing: .12em; }
-    .project-copy h3 { margin: 25px 0 13px; font-size: clamp(27px, 3.2vw, 39px); line-height: 1.06; letter-spacing: -.055em; }
-    .project-copy p { max-width: 465px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .tag { padding: 6px 9px; border: 1px solid rgba(158, 181, 207, .12); border-radius: 7px; color: #9eabc0; background: rgba(255,255,255,.025); font: 9px var(--mono); }
-    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 27px; color: var(--cyan); font: 10px var(--mono); }
-    .project-link:hover { color: #fff; }
-    .project-visual { position: relative; min-height: 315px; display: grid; place-items: center; overflow: hidden; border-left: 1px solid var(--line); background: radial-gradient(ellipse at 52% 47%, rgba(66, 120, 156, .2), transparent 55%), linear-gradient(145deg, rgba(18, 29, 43, .6), rgba(10, 15, 24, .5)); }
-    .project-visual::before { content: ""; position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(rgba(115,228,238,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(115,228,238,.14) 1px, transparent 1px); background-size: 30px 30px; transform: perspective(350px) rotateX(52deg) scale(1.4); transform-origin: bottom center; }
-    .arch { position: relative; z-index: 1; width: min(430px, 90%); display: flex; align-items: center; justify-content: center; gap: 13px; }
-    .arch-box { min-width: 78px; padding: 16px 11px; text-align: center; border: 1px solid rgba(115,228,238,.29); border-radius: 11px; background: rgba(11, 18, 28, .82); box-shadow: 0 10px 35px rgba(0,0,0,.25); transform: rotateY(-8deg) rotateX(4deg); }
-    .arch-box .symbol { display: block; margin-bottom: 7px; color: var(--cyan); font-size: 19px; }
-    .arch-box b { display: block; color: #dce6f4; font: 600 9px var(--mono); }
-    .arch-box small { display: block; margin-top: 4px; color: #748198; font: 8px var(--mono); }
-    .arch-arrow { color: var(--lime); font: 18px var(--mono); text-shadow: 0 0 12px rgba(194,243,107,.55); }
-    .visual-caption { position: absolute; bottom: 20px; left: 22px; color: #75839a; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; align-items: stretch; }
+    .project-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg, rgba(16, 22, 34, .96), rgba(11, 16, 25, .96)); box-shadow: 0 16px 40px rgba(0,0,0,.12); transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease, box-shadow .3s ease; }
+    .project-card.reveal.visible:hover { transform: translateY(-6px); border-color: rgba(115, 228, 238, .36); box-shadow: 0 22px 50px rgba(0,0,0,.25), 0 0 32px rgba(115,228,238,.055); }
+    .project-copy { position: relative; z-index: 1; padding: 25px 25px 23px; }
+    .project-index { display: flex; align-items: center; gap: 9px; color: var(--lime); font: 10px var(--mono); letter-spacing: .12em; }
+    .project-index::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px rgba(115,228,238,.7); }
+    .project-copy h3 { min-height: 57px; margin: 16px 0 12px; font-size: clamp(24px, 2.6vw, 31px); line-height: 1.06; letter-spacing: -.055em; transition: color .25s ease, transform .25s ease; }
+    .project-card:hover .project-copy h3 { color: var(--cyan); transform: translateX(2px); }
+    .project-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .tag { padding: 6px 8px; border: 1px solid rgba(158, 181, 207, .12); border-radius: 7px; color: #9eabc0; background: rgba(255,255,255,.025); font: 8px var(--mono); transition: color .2s ease, border-color .2s ease, background .2s ease; }
+    .project-card:hover .tag { border-color: rgba(115,228,238,.2); background: rgba(115,228,238,.035); color: #c5e7ec; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 19px; color: var(--cyan); font: 9px var(--mono); letter-spacing: .06em; transition: gap .2s ease, color .2s ease; }
+    .project-link:hover { gap: 12px; color: #fff; }
+    .project-visual { position: relative; order: -1; min-height: 158px; display: grid; place-items: center; overflow: hidden; border: 0; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 52% 47%, rgba(66, 120, 156, .2), transparent 55%), linear-gradient(145deg, rgba(18, 29, 43, .6), rgba(10, 15, 24, .5)); }
+    .project-visual::before { content: ""; position: absolute; inset: 0; opacity: .2; background-image: linear-gradient(rgba(115,228,238,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(115,228,238,.14) 1px, transparent 1px); background-size: 30px 30px; transform: perspective(350px) rotateX(52deg) scale(1.4); transform-origin: bottom center; transition: opacity .3s ease, transform .55s ease; }
+    .project-card:hover .project-visual::before { opacity: .34; transform: perspective(350px) rotateX(52deg) scale(1.52); }
+    .arch { position: relative; z-index: 1; width: min(430px, 94%); display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .arch-box { min-width: 60px; padding: 11px 7px; text-align: center; border: 1px solid rgba(115,228,238,.24); border-radius: 10px; background: rgba(11, 18, 28, .86); box-shadow: 0 10px 35px rgba(0,0,0,.25); transform: rotateY(-8deg) rotateX(4deg); transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
+    .project-card:hover .arch-box { border-color: rgba(115,228,238,.4); box-shadow: 0 12px 30px rgba(0,0,0,.3), 0 0 16px rgba(115,228,238,.07); }
+    .project-card:hover .arch-box:nth-of-type(1) { transform: translateY(-3px) rotateY(-8deg) rotateX(4deg); }
+    .project-card:hover .arch-box:nth-of-type(2) { transform: translateY(-6px) rotateY(-8deg) rotateX(4deg); }
+    .project-card:hover .arch-box:nth-of-type(3) { transform: translateY(-3px) rotateY(-8deg) rotateX(4deg); }
+    .project-card:hover .arch-box:nth-of-type(4) { transform: translateY(-6px) rotateY(-8deg) rotateX(4deg); }
+    .arch-box .symbol { display: block; margin-bottom: 6px; color: var(--cyan); font-size: 17px; }
+    .arch-box b { display: block; color: #dce6f4; font: 600 8px var(--mono); white-space: nowrap; }
+    .arch-box small { display: block; margin-top: 4px; color: #748198; font: 7px var(--mono); white-space: nowrap; }
+    .arch-arrow { color: var(--lime); font: 16px var(--mono); text-shadow: 0 0 12px rgba(194,243,107,.55); animation: arrow-glow 2s ease-in-out infinite; }
+    @keyframes arrow-glow { 50% { opacity: .55; text-shadow: 0 0 18px rgba(194,243,107,.85); } }
+    .visual-caption { position: absolute; bottom: 9px; left: 13px; color: #75839a; font: 7px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
     .cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
     .cap-card { min-height: 196px; padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16, 21, 33, .68); transition: border-color .25s ease, transform .25s ease, background .25s ease; }
     .cap-card:hover { border-color: rgba(115,228,238,.3); transform: translateY(-4px); background: rgba(20, 28, 42, .8); }
@@ -197,12 +213,18 @@
     .footer-links a:hover { color: var(--cyan); }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    .project-card.reveal { transition: opacity .65s ease, transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease, box-shadow .3s ease; }
+    .projects-grid .project-card:nth-child(2).reveal { transition-delay: .06s; }
+    .projects-grid .project-card:nth-child(3).reveal { transition-delay: .12s; }
+    .projects-grid .project-card:nth-child(4).reveal { transition-delay: .18s; }
+    .projects-grid .project-card:nth-child(5).reveal { transition-delay: .24s; }
+    .projects-grid .project-card:nth-child(6).reveal { transition-delay: .3s; }
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 80px; gap: 15px; }
       .hero-copy { max-width: 690px; }
       .scene-wrap { width: min(690px, 100%); margin: 0 auto; min-height: 480px; }
-      .project-card { grid-template-columns: 1fr; }
-      .project-visual { min-height: 290px; border-left: 0; border-top: 1px solid var(--line); }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-visual { min-height: 156px; }
       .about-grid { grid-template-columns: 1fr; gap: 30px; }
       .about-sticky { position: static; }
       .cap-grid { grid-template-columns: repeat(2, 1fr); }
@@ -233,17 +255,18 @@
       .chip-jenkins { left: 0; bottom: 5%; }
       .section { padding: 78px 0; }
       .section-head { display: block; margin-bottom: 25px; }
-      .section-intro { margin-top: 15px; }
+      .section-action { margin-top: 15px; }
       .cap-grid { grid-template-columns: 1fr; }
       .cap-card { min-height: 0; }
       .cap-card h3 { margin-top: 17px; }
       .toolbox { grid-template-columns: 1fr; }
       .project-copy { padding: 27px 22px; }
-      .project-visual { min-height: 260px; }
-      .arch { gap: 6px; }
-      .arch-box { min-width: 63px; padding: 13px 6px; }
-      .arch-box b { font-size: 8px; }
-      .arch-box small { font-size: 7px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-visual { min-height: 170px; }
+      .arch { gap: 3px; }
+      .arch-box { min-width: 52px; padding: 10px 4px; }
+      .arch-box b { font-size: 7px; }
+      .arch-box small { font-size: 6px; }
       .contact { padding-bottom: 65px; }
       .contact-panel { display: block; padding: 29px 23px; }
       .contact .button { margin-top: 22px; }
@@ -260,7 +283,7 @@
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="Israr Ahemad Khan, home"><span class="brand-mark">IAK</span><span>ISRAR AHEMAD KHAN <span style="color:#728198;font-weight:500">/ DEVOPS</span></span></a>
       <div class="nav-links">
-        <a href="#work">Selected work</a><a href="#capabilities">Capabilities</a><a href="#about">About</a>
+        <a href="#work">Projects</a><a href="#capabilities">Capabilities</a><a href="#about">About</a>
       </div>
       <a class="nav-cta" href="#contact">LET'S CONNECT <span aria-hidden="true">↗</span></a>
     </nav>
@@ -272,7 +295,7 @@
         <div class="availability"><span class="pulse"></span> DevOps Engineer · Koderz Technology</div>
         <div class="eyebrow">Cloud-native infrastructure. Secure releases.</div>
         <h1 id="hero-title">I automate the path<br>from <span class="outline">code</span><br>to <span class="accent">cloud.</span></h1>
-        <p class="hero-lede">I’m <strong>Israr Ahemad Khan</strong>, a DevOps Engineer focused on AWS and Azure cloud, Kubernetes, infrastructure as code, and secure CI/CD. I build automated delivery workflows designed for reliability, security, and scale.</p>
+        <p class="hero-lede">I’m <strong>Israr Ahemad Khan</strong>, a Cloud and DevOps Engineer focused on AWS, Microsoft Azure, Kubernetes, infrastructure as code, and secure CI/CD. I build automated delivery workflows for reliable, secure cloud releases.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore my work <span class="arrow" aria-hidden="true">↓</span></a>
           <a class="button button-quiet" href="#contact">Get in touch <span class="arrow" aria-hidden="true">↗</span></a>
@@ -308,43 +331,115 @@
 
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="section-head reveal">
-        <div><div class="eyebrow">Selected work</div><h2 id="work-title">Cloud, delivery<br>&amp; security.</h2></div>
-        <p class="section-intro">A selection of hands-on work across containerized application delivery and secure DevOps pipelines.</p>
+        <div><div class="eyebrow">Selected work</div><h2 id="work-title">Projects built<br>to ship better.</h2></div>
+        <div class="section-action"><p class="section-intro">Six hands-on projects across cloud architecture, DevSecOps, application delivery, and containerization.</p><a class="project-link" href="https://github.com/israrakhan?tab=repositories" target="_blank" rel="noreferrer">BROWSE ALL GITHUB REPOSITORIES <span aria-hidden="true">↗</span></a></div>
       </div>
-      <article class="project-card reveal">
-        <div class="project-copy">
-          <div class="project-index">01 / APPLICATION DELIVERY</div>
-          <h3>Notes App<br>deployment pipeline</h3>
-          <p>A React and Django REST application packaged with Docker Compose. The stack includes MySQL for persistence, Nginx as a reverse proxy, and Jenkins stages for image build, push, and deployment.</p>
-          <div class="tags"><span class="tag">Docker Compose</span><span class="tag">Jenkins</span><span class="tag">Nginx</span><span class="tag">MySQL</span><span class="tag">Django REST</span></div>
-          <a class="project-link" href="https://github.com/israrakhan" target="_blank" rel="noreferrer">VIEW GITHUB PROFILE <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="project-visual" aria-label="Application delivery architecture diagram">
-          <div class="arch" aria-hidden="true">
-            <div class="arch-box"><span class="symbol">⌘</span><b>React</b><small>frontend</small></div><span class="arch-arrow">→</span>
-            <div class="arch-box"><span class="symbol">▤</span><b>Django</b><small>REST API</small></div><span class="arch-arrow">→</span>
-            <div class="arch-box"><span class="symbol">▥</span><b>MySQL</b><small>database</small></div>
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-copy">
+            <div class="project-index">01 / SECURE CLOUD DELIVERY</div>
+            <h3>Git-to-EKS<br>Java CI/CD pipeline</h3>
+            <p>Automated a Java application release with GitHub Actions and self-hosted runners. Maven builds and tests the app; SonarQube checks quality; Trivy scans for vulnerabilities; and Gitleaks checks for exposed secrets. The workflow publishes a Docker Hub image and deploys to Amazon EKS.</p>
+            <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Self-hosted runners</span><span class="tag">Maven</span><span class="tag">SonarQube</span><span class="tag">Trivy</span><span class="tag">Gitleaks</span><span class="tag">Docker Hub</span><span class="tag">Amazon EKS</span></div>
           </div>
-          <div class="visual-caption">docker compose · nginx · jenkins</div>
-        </div>
-      </article>
-      <article class="project-card reveal">
-        <div class="project-copy">
-          <div class="project-index">02 / SECURE CLOUD DELIVERY</div>
-          <h3>End-to-end<br>DevSecOps pipeline</h3>
-          <p>Integrated security checks into the delivery workflow with GitHub Actions and Jenkins, including source analysis with SonarQube, container scanning with Trivy, and secret detection with Gitleaks. Container workloads target Amazon EKS.</p>
-          <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">SonarQube</span><span class="tag">Trivy</span><span class="tag">Gitleaks</span><span class="tag">Amazon EKS</span></div>
-          <a class="project-link" href="https://github.com/israrakhan" target="_blank" rel="noreferrer">EXPLORE MY GITHUB <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="project-visual" aria-label="Secure CI/CD pipeline architecture diagram">
-          <div class="arch" aria-hidden="true">
-            <div class="arch-box"><span class="symbol">⌘</span><b>Commit</b><small>GitHub</small></div><span class="arch-arrow">→</span>
-            <div class="arch-box"><span class="symbol">◉</span><b>Scan</b><small>DevSecOps</small></div><span class="arch-arrow">→</span>
-            <div class="arch-box"><span class="symbol">◈</span><b>Deploy</b><small>Amazon EKS</small></div>
+          <div class="project-visual" role="img" aria-label="Pipeline from GitHub through build and security scans to Docker Hub and Amazon EKS">
+            <div class="arch" aria-hidden="true">
+              <div class="arch-box"><span class="symbol">⌘</span><b>GitHub</b><small>commit</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">◉</span><b>Build + scan</b><small>Maven · tools</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">◈</span><b>Docker Hub</b><small>image</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">⬡</span><b>Amazon EKS</b><small>deploy</small></div>
+            </div>
+            <div class="visual-caption">test · secure · publish · deploy</div>
           </div>
-          <div class="visual-caption">analyze · scan · release · observe</div>
-        </div>
-      </article>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-copy">
+            <div class="project-index">02 / BLOGGING APP · EKS</div>
+            <h3>Full-stack blogging app<br>Jenkins to EKS</h3>
+            <p>Built an end-to-end deployment pipeline for a blogging application on Amazon EKS. Jenkins runs the Maven build, SonarQube analysis, and Trivy filesystem and image scans; publishes artifacts to Nexus; builds and pushes images to Docker Hub; then deploys the app to Kubernetes. Terraform supports infrastructure as code.</p>
+            <div class="tags"><span class="tag">Jenkins</span><span class="tag">Maven</span><span class="tag">SonarQube</span><span class="tag">Trivy</span><span class="tag">Nexus</span><span class="tag">Terraform</span><span class="tag">Docker</span><span class="tag">Amazon EKS</span></div>
+          </div>
+          <div class="project-visual" role="img" aria-label="Jenkins blogging application pipeline with build and security scans, Docker Hub, and Amazon EKS">
+            <div class="arch" aria-hidden="true">
+              <div class="arch-box"><span class="symbol">⌘</span><b>Jenkins</b><small>pipeline</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">◉</span><b>Build + scan</b><small>SAST · Trivy</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">◈</span><b>Docker Hub</b><small>artifacts</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">⬡</span><b>Amazon EKS</b><small>blog app</small></div>
+            </div>
+            <div class="visual-caption">Maven · Nexus · Terraform · Kubernetes</div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-copy">
+            <div class="project-index">03 / AWS ARCHITECTURE</div>
+            <h3>Three-tier web app<br>high availability on AWS</h3>
+            <p>Designed a secure web, application, and data architecture across six VPC subnets in multiple Availability Zones. The project includes an Application Load Balancer, Auto Scaling, EC2, Multi-AZ MySQL on RDS, NAT and bastion access, and security groups. CloudFormation, IAM, S3 backup and lifecycle policies, and CloudWatch support provisioning and operations. The web stack uses Apache, PHP 8.2, and phpMyAdmin.</p>
+            <div class="tags"><span class="tag">VPC · 6 subnets</span><span class="tag">EC2 · ALB</span><span class="tag">Auto Scaling</span><span class="tag">RDS Multi-AZ</span><span class="tag">CloudFormation</span><span class="tag">IAM · S3</span><span class="tag">CloudWatch</span><span class="tag">Ansible</span></div>
+          </div>
+          <div class="project-visual" role="img" aria-label="AWS three-tier application showing load balancing, EC2 application servers, and a Multi-AZ RDS database">
+            <div class="arch" aria-hidden="true">
+              <div class="arch-box"><span class="symbol">⇄</span><b>ALB</b><small>web entry</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">▣</span><b>EC2</b><small>Auto Scaling</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">▤</span><b>RDS MySQL</b><small>Multi-AZ</small></div>
+            </div>
+            <div class="visual-caption">segmented VPC · resilient tiers · monitored services</div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-copy">
+            <div class="project-index">04 / APPLICATION DELIVERY</div>
+            <h3>React application<br>CI/CD deployment to EC2</h3>
+            <p>Created an end-to-end delivery pipeline for a React application using Jenkins and Docker. The application deploys to AWS EC2 behind an Nginx reverse proxy, with PM2 handling process management and security hardening applied to the deployment.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">Nginx</span><span class="tag">PM2</span><span class="tag">Security hardening</span></div>
+          </div>
+          <div class="project-visual" role="img" aria-label="React application delivered by Jenkins and Docker to AWS EC2 with Nginx and PM2">
+            <div class="arch" aria-hidden="true">
+              <div class="arch-box"><span class="symbol">◫</span><b>React</b><small>application</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">⌘</span><b>Jenkins</b><small>CI/CD</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">▣</span><b>Docker</b><small>container</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">☁</span><b>EC2</b><small>Nginx · PM2</small></div>
+            </div>
+            <div class="visual-caption">build · containerize · reverse proxy · run</div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-copy">
+            <div class="project-index">05 / CLOUD APPLICATION</div>
+            <h3>Smart parking system<br>cloud app + CI/CD</h3>
+            <p>Developed a cloud-enabled parking application concept that helps drivers check parking availability, reserve a space, and navigate to their selected spot. The CI/CD workflow automates build, test, and deployment steps when code changes.</p>
+            <div class="tags"><span class="tag">Cloud computing</span><span class="tag">Web application</span><span class="tag">CI/CD</span><span class="tag">Build automation</span><span class="tag">Deployment automation</span></div>
+          </div>
+          <div class="project-visual" role="img" aria-label="Driver using a cloud parking application to find and reserve a parking space">
+            <div class="arch" aria-hidden="true">
+              <div class="arch-box"><span class="symbol">◎</span><b>Driver</b><small>find a spot</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">▣</span><b>Parking app</b><small>availability</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">✓</span><b>Reservation</b><small>navigate</small></div>
+            </div>
+            <div class="visual-caption">availability · booking · guided arrival</div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-copy">
+            <div class="project-index">06 / CONTAINERIZATION</div>
+            <h3>Node.js + MongoDB<br>Docker Compose stack</h3>
+            <p>Containerized a Node.js application with MongoDB and Mongo Express. Built a custom application image, connected services over a Docker network, configured persistent database volumes, and used Docker Compose to run the complete multi-container stack.</p>
+            <div class="tags"><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Mongo Express</span><span class="tag">Dockerfile</span><span class="tag">Docker Compose</span><span class="tag">Volumes · networking</span></div>
+          </div>
+          <div class="project-visual" role="img" aria-label="Node.js, MongoDB, and Mongo Express services running together in Docker Compose">
+            <div class="arch" aria-hidden="true">
+              <div class="arch-box"><span class="symbol">⌘</span><b>Node.js</b><small>application</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">▣</span><b>Compose</b><small>network</small></div><span class="arch-arrow">→</span>
+              <div class="arch-box"><span class="symbol">▤</span><b>MongoDB</b><small>Mongo Express</small></div>
+            </div>
+            <div class="visual-caption">custom image · persistent data · one-command stack</div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section wrap" id="capabilities" aria-labelledby="cap-title" style="padding-top:22px">
@@ -353,7 +448,7 @@
         <p class="section-intro">I work across infrastructure, automation, delivery security, and observability to help teams ship and operate cloud-native services.</p>
       </div>
       <div class="cap-grid">
-        <article class="cap-card reveal"><div class="cap-icon">01</div><h3>Cloud platforms</h3><p>AWS services across compute, networking, storage, identity, managed Kubernetes, and monitoring, with working knowledge of Azure.</p></article>
+        <article class="cap-card reveal"><div class="cap-icon">01</div><h3>Cloud platforms</h3><p>AWS services across compute, networking, storage, identity, managed Kubernetes, and monitoring, alongside Microsoft Azure and Azure DevOps workflows.</p></article>
         <article class="cap-card reveal"><div class="cap-icon">02</div><h3>Infrastructure as code</h3><p>Provision and configure repeatable environments with Terraform, Ansible, Bash, and Python automation.</p></article>
         <article class="cap-card reveal"><div class="cap-icon">03</div><h3>Secure CI/CD</h3><p>Build delivery pipelines with Jenkins and GitHub Actions, with SonarQube, Trivy, and Gitleaks checks in the workflow.</p></article>
         <article class="cap-card reveal"><div class="cap-icon">04</div><h3>Observability</h3><p>Use Prometheus, Grafana, and CloudWatch to improve visibility into cloud services and operational health.</p></article>
@@ -368,12 +463,15 @@
           <p>I’ve worked on end-to-end DevSecOps pipelines using <strong>GitHub Actions, Jenkins, SonarQube, Trivy, Gitleaks, Docker, and Amazon EKS.</strong> I’m motivated by solving infrastructure challenges and improving the security, scalability, and reliability of cloud-native systems.</p>
           <div class="role-line"><strong>CURRENT ROLE</strong><span>DevOps Engineer · Koderz Technology</span><span class="separator">/</span><span>October 2026 - Present</span><span class="separator">/</span><span>Nagpur, India</span></div>
           <div class="toolbox">
-            <div class="tool-group"><h3>Cloud platforms</h3><div><span class="tool">AWS</span><span class="tool">Amazon EC2</span><span class="tool">EKS</span><span class="tool">ECS</span><span class="tool">S3</span><span class="tool">RDS</span><span class="tool">IAM</span><span class="tool">VPC</span><span class="tool">Azure</span></div></div>
-            <div class="tool-group"><h3>Infrastructure &amp; automation</h3><div><span class="tool">Terraform</span><span class="tool">Ansible</span><span class="tool">Bash</span><span class="tool">Python</span><span class="tool">Linux</span><span class="tool">YAML</span></div></div>
-            <div class="tool-group"><h3>CI/CD &amp; containers</h3><div><span class="tool">Jenkins</span><span class="tool">GitHub Actions</span><span class="tool">Docker</span><span class="tool">Kubernetes</span><span class="tool">Maven</span><span class="tool">Git</span></div></div>
-            <div class="tool-group"><h3>DevSecOps &amp; monitoring</h3><div><span class="tool">SonarQube</span><span class="tool">Trivy</span><span class="tool">Gitleaks</span><span class="tool">SAST</span><span class="tool">Prometheus</span><span class="tool">Grafana</span><span class="tool">CloudWatch</span></div></div>
-            <div class="tool-group"><h3>Certifications</h3><div><span class="tool">AWS Certified Cloud Practitioner</span><span class="tool">Azure Fundamentals · AZ-900</span><span class="tool">AWS DevOps Course Certification</span></div></div>
+            <div class="tool-group"><h3>Cloud infrastructure</h3><div><span class="tool">AWS</span><span class="tool">EC2</span><span class="tool">EKS</span><span class="tool">ECS</span><span class="tool">S3</span><span class="tool">RDS</span><span class="tool">IAM</span><span class="tool">VPC</span><span class="tool">ALB</span><span class="tool">Route 53</span><span class="tool">Auto Scaling</span><span class="tool">CloudWatch</span><span class="tool">Lambda</span><span class="tool">CloudFormation</span><span class="tool">Elastic Beanstalk</span></div></div>
+            <div class="tool-group"><h3>Microsoft Azure</h3><div><span class="tool">Azure DevOps</span><span class="tool">Pipelines</span><span class="tool">Repos</span><span class="tool">Boards</span><span class="tool">Artifacts</span><span class="tool">Virtual Machines</span><span class="tool">VNet</span><span class="tool">Storage</span><span class="tool">AKS</span><span class="tool">ACR</span><span class="tool">Key Vault</span><span class="tool">Azure Monitor</span></div></div>
+            <div class="tool-group"><h3>Infrastructure as code &amp; Linux</h3><div><span class="tool">Terraform</span><span class="tool">Ansible</span><span class="tool">CloudFormation</span><span class="tool">Linux</span><span class="tool">Bash</span><span class="tool">Python</span></div></div>
+            <div class="tool-group"><h3>CI/CD &amp; containers</h3><div><span class="tool">Git</span><span class="tool">GitHub Actions</span><span class="tool">Jenkins</span><span class="tool">Docker</span><span class="tool">Docker Compose</span><span class="tool">Kubernetes</span><span class="tool">Helm</span><span class="tool">Maven</span><span class="tool">Gradle</span><span class="tool">Nexus</span><span class="tool">Nginx</span></div></div>
+            <div class="tool-group"><h3>Security &amp; observability</h3><div><span class="tool">SonarQube</span><span class="tool">Trivy</span><span class="tool">Gitleaks</span><span class="tool">SAST</span><span class="tool">Prometheus</span><span class="tool">Grafana</span><span class="tool">CloudWatch</span></div></div>
+            <div class="tool-group"><h3>Programming &amp; web</h3><div><span class="tool">Python</span><span class="tool">Java</span><span class="tool">JavaScript</span><span class="tool">Bash</span><span class="tool">HTML5</span><span class="tool">CSS3</span><span class="tool">React</span><span class="tool">Tailwind CSS</span><span class="tool">Bootstrap</span></div></div>
+            <div class="tool-group"><h3>Certifications</h3><div><span class="tool">AWS Certified Cloud Practitioner</span><span class="tool">Microsoft Azure Fundamentals · AZ-900</span><span class="tool">AWS DevOps Course Certification</span></div></div>
             <div class="tool-group"><h3>Education</h3><div><span class="tool">B.E. Computer Science &amp; Engineering</span><span class="tool">Babasaheb Naik Engineering College</span></div></div>
+            <div class="tool-group"><h3>Currently exploring</h3><div><span class="tool">GitOps</span><span class="tool">MLOps</span><span class="tool">AI integration for DevOps</span><span class="tool">MLflow</span><span class="tool">Kubeflow</span><span class="tool">Amazon SageMaker</span></div></div>
             <div class="tool-group wide"><h3>Roles I’m interested in</h3><div><span class="tool">DevOps Engineer</span><span class="tool">Associate DevOps Engineer</span><span class="tool">Cloud Engineer</span><span class="tool">AWS Cloud Engineer</span><span class="tool">Platform Engineer</span><span class="tool">Site Reliability Engineer (SRE)</span><span class="tool">Infrastructure Engineer</span><span class="tool">DevSecOps Engineer</span><span class="tool">Kubernetes Engineer</span><span class="tool">Cloud Operations Engineer</span><span class="tool">CI/CD Engineer</span><span class="tool">Linux System Engineer</span><span class="tool">Release Engineer</span><span class="tool">Automation Engineer</span><span class="tool">Build &amp; Release Engineer</span></div></div>
           </div>
         </div>
@@ -418,3 +516,8 @@
   </script>
 </body>
 </html>
+
+
+
+
+
